@@ -1,0 +1,129 @@
+/* The App's look (AbrDrive.App styles/variables.less, core.less, utils/rtl.less): its fonts, colours and sizes. */
+@font-face { font-family: 'Inter Regular'; src: url('/assets/fonts/Inter-Regular.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Inter Bold'; src: url('/assets/fonts/Inter-Bold.woff2') format('woff2'); font-display: swap; }
+/* the App's 'Latin Digits' (styles/fonts.less): Inter for 0-9 only, so RTL text keeps Latin digits */
+@font-face { font-family: 'Latin Digits'; src: url('/assets/fonts/Inter-Regular.woff2') format('woff2'); unicode-range: U+0030-0039; font-display: swap; }
+@font-face { font-family: 'Iran Yekan Regular'; src: url('/assets/fonts/IRANSans-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Iran Yekan Bold'; src: url('/assets/fonts/IRANSans-Bold.ttf') format('truetype'); font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --primary: #0062ff;
+  --primary-hover: #004ecc;
+  --success: #3dd598;
+  --danger: #fc5a5a;
+  --warning: #ffc542;
+  --text: #000;
+  --muted: #737373;
+  --card-line: #dfdfdf;
+  --head-line: #ebebeb;
+  --row-line: #e6e6e6;
+  --input-line: #e1e1e1;
+  --hover: rgba(0, 98, 255, 0.07);
+  --selected: rgba(0, 98, 255, 0.125);
+  --font: 'Inter Regular', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --font-bold: 'Inter Bold', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --folder-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3.5A1.5 1.5 0 0 1 2.5 2h3.6l1.5 1.5h5.9A1.5 1.5 0 0 1 15 5v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5z'/%3E%3C/svg%3E");
+  --file-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1h6l4 4v10H3zm6 0v4h4' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+[dir=rtl] {
+  --font: 'Latin Digits', 'Iran Yekan Regular', Tahoma, sans-serif;
+  --font-bold: 'Latin Digits', 'Iran Yekan Bold', Tahoma, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: #fff;
+  color: var(--text);
+  font: 15px/1.5 var(--font);
+}
+h1, h2, b, strong { font-family: var(--font-bold); font-weight: 600; }
+h1 { font-size: 16px; margin: 0; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+/* dates and sizes keep Latin digits: the RTL font draws Persian ones */
+.latin { font-family: 'Inter Regular', system-ui, sans-serif; }
+
+header { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--head-line); }
+.brand { display: flex; align-items: center; gap: 8px; }
+.who { margin-top: 6px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+
+.card { background: #fff; border: 1px solid var(--card-line); border-radius: 4px; margin-bottom: 12px; }
+.card-title { font-size: 13px; margin: 0; padding: 10px 12px; border-bottom: 1px solid var(--head-line); }
+.card-body { padding: 12px; }
+hr { border: 0; border-top: 1px solid var(--row-line); margin: 12px 0; }
+.note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* Rows as the App's folder picker draws them (workflow-browse-picker): full width, a line between */
+.path {
+  font-size: 12px; color: var(--muted); padding: 8px 12px 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  direction: rtl; text-align: left; /* the ellipsis goes at the start, so the open folder stays in view */
+}
+[dir=rtl] .path { direction: ltr; text-align: right; }
+.list { list-style: none; margin: 0; padding: 0; }
+.rows { max-height: 45vh; overflow-y: auto; }
+.list > li { border-bottom: 1px solid var(--row-line); overflow-wrap: anywhere; }
+.list > li:last-child { border-bottom: 0; }
+.list > li:not(:has(button, input)) { padding: 8px 12px; color: var(--muted); }
+.list > li.muted { color: var(--muted); }
+.list > li.muted label { cursor: default; }
+.list li > button {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px;
+  padding: 8px 12px; border: 0; border-radius: 0; background: none;
+  color: var(--text); font: inherit; text-align: start; cursor: pointer;
+}
+.list li > button:hover, .list li.pick:hover, .list li.choice-row:hover { background: var(--hover); }
+.list li > button.up { color: var(--muted); }
+.list li.pick, .list li.choice-row { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; }
+.list li.pick:has(input:checked), .list li.choice-row:has(input:checked) { background: var(--selected); }
+.list li.pick > button { padding: 8px 0; background: none; }
+.list li.pick label, .list li.choice-row label { display: flex; align-items: center; gap: 8px; flex: 1; padding: 8px 0; cursor: pointer; }
+.list small { display: block; font-size: 12px; color: var(--muted); }
+[dir=rtl] .list small { text-align: right; } /* a size is an LTR run, but sits under the start of the name */
+.folder::before, .file::before {
+  content: ''; flex: none; width: 16px; height: 16px;
+  background: var(--warning); -webkit-mask: var(--folder-icon) center / contain no-repeat; mask: var(--folder-icon) center / contain no-repeat;
+}
+.file::before { background: var(--muted); -webkit-mask-image: var(--file-icon); mask-image: var(--file-icon); }
+span.folder, span.file { display: inline-flex; }
+button.more { display: block; width: 100%; padding: 8px 12px; text-align: center; border-top: 1px solid var(--row-line); }
+
+/* Fields and choices */
+.field { display: block; font-size: 14px; margin: 0 0 4px; }
+.field ~ .field { margin-top: 12px; }
+input[type=date], input[type=password] {
+  box-sizing: border-box; width: 100%; min-height: 36px; padding: 6px 12px;
+  border: 1px solid var(--input-line); border-radius: 4px; background: #fff; color: var(--text); font: 14px var(--font);
+}
+input[type=date] { font-family: 'Inter Regular', system-ui, sans-serif; }
+input[type=date]:focus, input[type=password]:focus { outline: 0; border-color: rgba(0, 98, 255, 0.8); }
+input[type=radio], input[type=checkbox] { accent-color: var(--primary); width: 16px; height: 16px; margin: 0; flex: none; }
+.choice { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
+.warn {
+  margin-top: 8px; padding: 8px 10px; border-radius: 4px; font-size: 13px;
+  background: rgba(255, 197, 66, 0.125); border-inline-start: 3px solid var(--warning);
+}
+
+/* The action area: status, the terms row, one full-width button */
+.actions { margin-top: 12px; }
+#status { font-size: 13px; margin-bottom: 8px; padding: 8px 10px; border-radius: 4px; border-inline-start: 3px solid var(--input-line); overflow-wrap: anywhere; }
+#status:empty { display: none; }
+#status.error { border-inline-start-color: var(--danger); background: rgba(252, 90, 90, 0.08); }
+#status.success { border-inline-start-color: var(--success); background: rgba(61, 213, 152, 0.1); }
+.terms { align-items: flex-start; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.terms input { margin-top: 2px; }
+.terms a { color: var(--primary); text-decoration: underline; }
+
+button.primary {
+  display: block; width: 100%; padding: 10px 15px; border: 1px solid var(--primary); border-radius: 4px;
+  background: var(--primary); color: #fff; font: 600 14px/14px var(--font-bold); cursor: pointer;
+}
+button.primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+button.primary:focus-visible { outline: 0; box-shadow: 0 0 0 0.2rem rgba(0, 98, 255, 0.4); }
+button.primary:disabled { opacity: 0.65; cursor: default; }
+button.link { background: none; border: 0; padding: 0; color: var(--primary); font: inherit; cursor: pointer; text-decoration: none; }
+button.link:hover { text-decoration: underline; }
+button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.card-body > button.link { font-size: 13px; margin-top: 4px; }

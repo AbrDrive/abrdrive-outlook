@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Add-in only manifest. Replace {{APP_ORIGIN}} with the install's App address
+  (e.g. https://app.example.com) and {{IDENTITY_ORIGIN}} with its Identity
+  address (e.g. https://identity.example.com); the pages are served under
+  {{APP_ORIGIN}}/outlook/.
+-->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+           xsi:type="MailApp">
+  <Id>d81ca365-4372-48b0-9797-501bff63b6e8</Id>
+  <Version>1.1.0.0</Version>
+  <ProviderName>AbrDrive</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="AbrDrive for Outlook"/>
+  <Description DefaultValue="Save attachments to your AbrDrive, and attach share links from it."/>
+  <IconUrl DefaultValue="{{APP_ORIGIN}}/outlook/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="{{APP_ORIGIN}}/outlook/icon-128.png"/>
+  <SupportUrl DefaultValue="{{APP_ORIGIN}}"/>
+  <AppDomains>
+    <AppDomain>{{IDENTITY_ORIGIN}}</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="{{APP_ORIGIN}}/outlook/taskpane.html"/>
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+    <Form xsi:type="ItemEdit">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="{{APP_ORIGIN}}/outlook/taskpane.html"/>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="ReadOrEdit"/>
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.8">
+        <bt:Set Name="Mailbox"/>
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <!-- Read surface: Save to AbrDrive. -->
+          <ExtensionPoint xsi:type="MessageReadCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="abrdrive.readGroup">
+                <Label resid="groupLabel"/>
+                <Control xsi:type="Button" id="abrdrive.saveButton">
+                  <Label resid="saveLabel"/>
+                  <Supertip>
+                    <Title resid="saveLabel"/>
+                    <Description resid="saveTip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="icon16"/>
+                    <bt:Image size="32" resid="icon32"/>
+                    <bt:Image size="80" resid="icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="taskpaneUrl"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+          <!-- Compose surface: Attach from AbrDrive. It needs ReadWriteItem to insert the link. -->
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="abrdrive.composeGroup">
+                <Label resid="groupLabel"/>
+                <Control xsi:type="Button" id="abrdrive.attachButton">
+                  <Label resid="attachLabel"/>
+                  <Supertip>
+                    <Title resid="attachLabel"/>
+                    <Description resid="attachTip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="icon16"/>
+                    <bt:Image size="32" resid="icon32"/>
+                    <bt:Image size="80" resid="icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="taskpaneUrl"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="icon16" DefaultValue="{{APP_ORIGIN}}/outlook/icon-16.png"/>
+        <bt:Image id="icon32" DefaultValue="{{APP_ORIGIN}}/outlook/icon-32.png"/>
+        <bt:Image id="icon80" DefaultValue="{{APP_ORIGIN}}/outlook/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="taskpaneUrl" DefaultValue="{{APP_ORIGIN}}/outlook/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="groupLabel" DefaultValue="AbrDrive">
+          <bt:Override Locale="fa-IR" Value="ابردرایو"/>
+        </bt:String>
+        <bt:String id="saveLabel" DefaultValue="Save to AbrDrive">
+          <bt:Override Locale="fa-IR" Value="ذخیره در ابردرایو"/>
+          <bt:Override Locale="ar-SA" Value="الحفظ في AbrDrive"/>
+          <bt:Override Locale="ms-MY" Value="Simpan ke AbrDrive"/>
+        </bt:String>
+        <bt:String id="attachLabel" DefaultValue="Attach from AbrDrive">
+          <bt:Override Locale="fa-IR" Value="پیوست از ابردرایو"/>
+          <bt:Override Locale="ar-SA" Value="إرفاق من AbrDrive"/>
+          <bt:Override Locale="ms-MY" Value="Lampirkan dari AbrDrive"/>
+        </bt:String>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="saveTip" DefaultValue="Save an attachment of this message to a folder in your AbrDrive.">
+          <bt:Override Locale="fa-IR" Value="یکی از پیوست‌های این نامه را در پوشه‌ای از ابردرایو خود ذخیره کنید."/>
+          <bt:Override Locale="ar-SA" Value="احفظ مرفقًا من هذه الرسالة في مجلد في AbrDrive."/>
+          <bt:Override Locale="ms-MY" Value="Simpan lampiran mesej ini ke folder dalam AbrDrive anda."/>
+        </bt:String>
+        <bt:String id="attachTip" DefaultValue="Share a file or folder from your AbrDrive and put its link in this message.">
+          <bt:Override Locale="fa-IR" Value="یک فایل یا پوشه از ابردرایو خود را به اشتراک بگذارید و پیوند آن را در این نامه بگذارید."/>
+          <bt:Override Locale="ar-SA" Value="شارك ملفًا أو مجلدًا من AbrDrive وضع رابطه في هذه الرسالة."/>
+          <bt:Override Locale="ms-MY" Value="Kongsi fail atau folder dari AbrDrive anda dan masukkan pautannya ke dalam mesej ini."/>
+        </bt:String>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

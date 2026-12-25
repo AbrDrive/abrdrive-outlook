@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AbrDrive</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script type="module" src="taskpane.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icon-32.png" alt="" width="24" height="24">
+      <h1 data-t="title"></h1>
+    </div>
+    <p id="who-line" class="who" hidden><span id="who" dir="auto"></span> <button id="sign-out" type="button" class="link" data-t="signOut"></button></p>
+  </header>
+
+  <section id="signed-out" hidden>
+    <button id="sign-in" type="button" class="primary" data-t="signIn"></button>
+  </section>
+
+  <div id="signed-in" hidden>
+    <section class="card read-only">
+      <h2 class="card-title" data-t="attachments"></h2>
+      <ul id="attachments" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2 id="folder-legend" class="card-title" data-t="folder"></h2>
+      <p id="path" class="path"></p>
+      <ul id="folders" class="list rows"></ul>
+      <button id="more" type="button" class="link more" data-t="loadMore" hidden></button>
+    </section>
+
+    <div class="compose-only" hidden>
+      <section class="card">
+        <h2 class="card-title" data-t="audience"></h2>
+        <div class="card-body">
+          <label class="choice"><input type="radio" name="audience" value="people" checked> <span data-t="audiencePeople"></span></label>
+          <label class="choice"><input type="radio" name="audience" value="anyone"> <span data-t="audienceAnyone"></span></label>
+          <p id="warn-public" class="warn" data-t="warnPublic" hidden></p>
+          <div id="follow" hidden>
+            <hr>
+            <p class="note" data-t="followNote"></p>
+            <button id="sync" type="button" class="link" data-t="syncRecipients"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title" data-t="linkOptions"></h2>
+        <div class="card-body">
+          <label class="field" for="expiry" data-t="expiry"></label>
+          <input id="expiry" type="date" class="latin" required>
+          <label class="field" for="password" data-t="password"></label>
+          <input id="password" type="password" autocomplete="new-password">
+          <p id="need-password" class="warn" data-t="needPassword" hidden></p>
+          <p class="note" data-t="passwordNote"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="actions">
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="do" hidden>
+      <label id="terms-row" class="choice terms read-only" hidden>
+        <input id="terms-check" type="checkbox">
+        <span id="terms-text"></span>
+      </label>
+      <button id="save" type="button" class="primary read-only" data-t="save" disabled></button>
+      <button id="insert" type="button" class="primary compose-only" data-t="insert" disabled hidden></button>
+    </div>
+  </div>
+</body>
+</html>
